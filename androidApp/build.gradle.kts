@@ -36,11 +36,45 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
-    buildTypes {
-        getByName("release") {
-            isMinifyEnabled = false
+
+    // ──────────────────────────────────────────────
+    // Product flavors for side-by-side installation.
+    //
+    // Environment config values (BASE_URL, IS_LOGGING_ENABLED, etc.)
+    // are handled by BuildKonfig in the shared module — NOT here.
+    // This only handles:
+    //   - applicationIdSuffix (distinct package per flavor)
+    //   - versionNameSuffix (visible in apps list)
+    //   - Per-flavor Android resources (app name, icon)
+    // ──────────────────────────────────────────────
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("development") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-DEV"
+        }
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-STAGING"
+        }
+        create("production") {
+            dimension = "environment"
+            // No suffix — this is the release identity
         }
     }
+
+    buildTypes {
+        debug {
+            // Debug builds: no minification
+        }
+        release {
+            isMinifyEnabled = false // TODO: enable for production when ProGuard rules are ready
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

@@ -12,6 +12,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        // Initialize platform context so shared code can access packageName
+        PlatformContext.init(application)
+
         setContent {
             App()
         }

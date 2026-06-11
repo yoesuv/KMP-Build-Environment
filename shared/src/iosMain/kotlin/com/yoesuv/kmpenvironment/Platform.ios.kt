@@ -2,8 +2,10 @@ package com.yoesuv.kmpenvironment
 
 import platform.UIKit.UIDevice
 
-class IOSPlatform: Platform {
+class IOSPlatform : Platform {
     override val name: String = UIDevice.currentDevice.systemName() + " " + UIDevice.currentDevice.systemVersion
+    override val packageName: String =
+        NSBundle.mainBundle.bundleIdentifier ?: "com.yoesuv.kmpenvironment"
 }
 
 actual fun getPlatform(): Platform = IOSPlatform()
