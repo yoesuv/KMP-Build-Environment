@@ -1,0 +1,6 @@
+// Production environment — no logging, crash reporting enabled, release bundle ID.
+#include "Base.xcconfig"
+
+PRODUCT_NAME=KMP Environment
+PRODUCT_BUNDLE_IDENTIFIER=com.yoesuv.kmpenvironment
+INFOPLIST_KEY_CFBundleDisplayName=KMP Environment

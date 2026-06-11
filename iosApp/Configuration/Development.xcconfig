@@ -1,0 +1,6 @@
+// Development environment — full logging, no crash reporting, side-by-side install.
+#include "Base.xcconfig"
+
+PRODUCT_NAME=KMP Env (DEV)
+PRODUCT_BUNDLE_IDENTIFIER=com.yoesuv.kmpenvironment.dev
+INFOPLIST_KEY_CFBundleDisplayName=KMP Env (DEV)

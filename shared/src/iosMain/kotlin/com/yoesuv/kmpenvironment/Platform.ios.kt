@@ -1,5 +1,6 @@
 package com.yoesuv.kmpenvironment
 
+import platform.Foundation.NSBundle
 import platform.UIKit.UIDevice
 
 class IOSPlatform : Platform {
