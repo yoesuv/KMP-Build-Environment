@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yoesuv.kmpenvironment.core.ui.AppColors
+import com.yoesuv.kmpenvironment.getPlatform
 
 @Composable
 fun HomeScreen(state: HomeUiState) {
@@ -28,6 +29,8 @@ fun HomeScreen(state: HomeUiState) {
         BaseUrlSection(state)
         Spacer(modifier = Modifier.height(16.dp))
         PackageNameSection(state)
+        Spacer(modifier = Modifier.height(16.dp))
+        VersionSection()
     }
 }
 
@@ -67,6 +70,19 @@ private fun PackageNameSection(state: HomeUiState) {
     )
     Text(
         text = state.packageName,
+        fontSize = 18.sp,
+    )
+}
+
+@Composable
+private fun VersionSection() {
+    Text(
+        text = "Version :",
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
+    )
+    Text(
+        text = getPlatform().versionName,
         fontSize = 18.sp,
     )
 }

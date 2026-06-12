@@ -7,6 +7,7 @@ import android.os.Build
 class AndroidPlatform(private val appContext: Context) : Platform {
     override val name: String = "Android ${Build.VERSION.SDK_INT}"
     override val packageName: String = appContext.packageName
+    override val versionName: String = appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName ?: "Unknown"
 }
 
 class PlatformContext {
