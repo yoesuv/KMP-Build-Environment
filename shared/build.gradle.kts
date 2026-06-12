@@ -11,16 +11,13 @@ plugins {
 }
 
 // ──────────────────────────────────────────────────────
-// Auto-sync BuildKonfig flavor with Android product flavor.
-//
-// When building from Android Studio or CLI (e.g. assembleStagingDebug),
-// this detects the flavor from the task name and sets buildkonfig.flavor
-// so the shared module's BuildKonfig generates the correct values.
+// Auto-sync BuildKonfig flavor with build environment.
 //
 // Priority:
-//   1. CLI override:      -Pbuildkonfig.flavor=staging
-//   2. Auto-detected:     from task name (assembleProductionRelease → "production")
-//   3. gradle.properties: buildkonfig.flavor=development (fallback)
+//   1. CLI override:          -Pbuildkonfig.flavor=staging
+//   2. Xcode configuration:   CONFIGURATION env var (StagingDebug → "staging")
+//   3. Android task name:     assembleProductionRelease → "production"
+//   4. gradle.properties:     buildkonfig.flavor=development (fallback)
 // ──────────────────────────────────────────────────────
 val detectedFlavor: String? = project.gradle.startParameter.taskNames
     .flatMap { taskName ->
@@ -33,6 +30,15 @@ val detectedFlavor: String? = project.gradle.startParameter.taskNames
         )
     }
     .firstOrNull()
+    // Fallback: detect from Xcode CONFIGURATION env var (DevelopmentDebug, StagingRelease, etc.)
+    ?: System.getenv("CONFIGURATION")?.let { config ->
+        when {
+            config.startsWith("Development") -> "development"
+            config.startsWith("Staging")     -> "staging"
+            config.startsWith("Production")   -> "production"
+            else -> null
+        }
+    }
 
 if (detectedFlavor != null) {
     project.extensions.extraProperties["buildkonfig.flavor"] = detectedFlavor
@@ -144,4 +150,17 @@ buildkonfig {
         buildConfigField(BOOLEAN, "IS_LOGGING_ENABLED", "false")
         buildConfigField(BOOLEAN, "IS_CRASH_REPORTING_ENABLED", "true")
     }
+}
+
+// ──────────────────────────────────────────────────────
+// Force generateBuildKonfig to always re-run.
+//
+// The BuildKonfig plugin doesn't track -Pbuildkonfig.flavor as a task input,
+// so Gradle may report UP-TO-DATE even when the flavor changes.
+// Since this task only generates one small Kotlin file, the cost is negligible.
+// Without this, switching iOS environments (Development/Staging/Production)
+// would serve stale BuildKonfig values from cache.
+// ──────────────────────────────────────────────────────
+tasks.named("generateBuildKonfig") {
+    outputs.upToDateWhen { false }
 }
