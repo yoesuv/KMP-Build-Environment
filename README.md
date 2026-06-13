@@ -15,15 +15,15 @@ Demonstrate build Kotlin Multiplatform app using flavor/scheme in Android & iOS.
 
 ## Screenshot Android
 
-| Flavor | Development | Staging | Production |
-| ------ | ----------- | ------- | ---------- |
-| ![]()  | ![]()       | ![]()   | ![]()      |
+| Flavor                               | Development                          | Staging                              | Production                           |
+| ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| ![](https://i.imgur.com/TCTbcYA.png) | ![](https://i.imgur.com/FhDkDap.png) | ![](https://i.imgur.com/omevy3S.png) | ![](https://i.imgur.com/3CCBmb5.png) |
 
 ## Screenshot iOS
 
 | Flavor                               | Development                          | Staging                              | Production                           |
 | ------------------------------------ | ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| ![](https://i.imgur.com/fSjDTYC.png) | ![](https://i.imgur.com/EAWaRhZ.png) | ![](https://i.imgur.com/eeoXw2j.png) | ![](https://i.imgur.com/yQkbW6u.png) |
+| ![](https://i.imgur.com/41TnAwD.png) | ![](https://i.imgur.com/EAWaRhZ.png) | ![](https://i.imgur.com/eeoXw2j.png) | ![](https://i.imgur.com/yQkbW6u.png) |
 
 ## List Library
 
