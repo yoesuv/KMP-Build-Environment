@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    base
 }
 
 kotlin {
@@ -82,5 +83,18 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.forEach { output ->
+            val packageName = variant.applicationId.get()
+            val versionName = output.versionName.orNull ?: variant.name
+            val fileName = "$packageName-v$versionName"
+            base {
+                archivesName.set(fileName)
+            }
+        }
     }
 }
